@@ -1,13 +1,10 @@
 # PhishLens — Explainable Phishing URL Detection
 
-[![CI](https://github.com/salalmufeed3344/PhishLens/actions/workflows/ci.yml/badge.svg)](https://github.com/salalmufeed3344/PhishLens/actions/workflows/ci.yml)
+[![CI](https://github.com/khuzaifakhan008-cell/PhishLens/actions/workflows/ci.yml/badge.svg)](https://github.com/khuzaifakhan008-cell/PhishLens/actions/workflows/ci.yml)
 
 Paste a suspicious link. PhishLens analyses the **URL text alone** — it never
 opens, downloads, or visits the link — and returns a risk verdict (Low /
 Medium / High), a 0–100 score, and plain-language reasons why.
-
-**Live demo:** https://phishlens.deployxa.online
-**Built for:** IceHacks 2026 (Nov 9–16, 2026)
 
 Most link checkers give a verdict and nothing else. PhishLens shows its work:
 every triggered rule with its weight, and the model's reasoning translated
@@ -88,8 +85,6 @@ printed by `scripts/train.py` and saved to
 
 ## Try it
 
-**Live:** https://phishlens.deployxa.online — paste any link, get a verdict.
-
 **Run locally:**
 
 ```bash
@@ -100,7 +95,7 @@ python scripts/train.py        # trains from data/ (~2 minutes)
 python manage.py runserver     # http://127.0.0.1:8000/
 ```
 
-**Docker** (what the live demo runs):
+**Docker** (production):
 
 ```bash
 docker build -t phishlens .

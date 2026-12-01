@@ -1,4 +1,4 @@
-# PhishLens — production image for DeployXA (or any Docker host).
+# PhishLens — production image (any Docker host).
 # Builds the trained model at image-build time: datasets are downloaded
 # (they are not committed to the repo) and scripts/train.py retrains the
 # Random Forest, so the deployed app never needs the model file shipped.

@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# Dev-only key for the hackathon demo. Deployment must set DJANGO_SECRET_KEY.
+# Dev-only fallback key. Deployment must set DJANGO_SECRET_KEY.
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
     'django-insecure-n(hu7s!p_!a6zrqnbcp6na!5f55pnt%eu3=l=b57ki&x5+l*w^',
@@ -32,27 +32,21 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
 # Hosts allowed to serve the app. Override with a comma-separated
-# DJANGO_ALLOWED_HOSTS env var. '.deployxa.online' covers any DeployXA
-# subdomain the app is published under.
+# DJANGO_ALLOWED_HOSTS env var.
 ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get(
-        'DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost,.deployxa.online'
+        'DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost'
     ).split(',')
     if h.strip()
 ]
 
-# Trust the same hosts for CSRF-protected form posts (the check form).
-# NOTE (Nov 9): the wildcard-only derivation below LOOKED right and passed
-# locally, but live Django still rejected the origin ("Origin checking
-# failed - https://phishlens.deployxa.online does not match any trusted
-# origins"). The exact origin is a plain string comparison in Django's
-# allowed_origins_exact set, so list it explicitly — that cannot fail the
-# way the wildcard path apparently did on DeployXA. Keep the wildcard too
-# for any other DeployXA subdomain.
+# Origins trusted for CSRF-protected form posts (the check form).
+# Set DJANGO_CSRF_TRUSTED_ORIGINS (comma-separated) in production.
 CSRF_TRUSTED_ORIGINS = [
-    'https://phishlens.deployxa.online',
-    'https://*.deployxa.online',
+    o.strip()
+    for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',')
+    if o.strip()
 ]
 
 
